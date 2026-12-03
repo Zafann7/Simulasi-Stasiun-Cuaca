@@ -35,7 +35,7 @@ h1,h2,h3{margin:0;font-weight:500}
 .stats small{display:block;color:var(--mut);font-size:13px}.stats b{font-size:20px;font-weight:500}
 .hist{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
 .hc{flex:none;width:84px;text-align:center;padding:12px 6px;border-radius:16px;background:var(--gl);border:1px solid var(--ln)}
-.hc.now{background:var(--gl2);border-color:rgba(255,255,255,.3)}
+.hc.now{background:var(--gl2);border-color:rgba(255,255,255,.3)}.hc.now small{color:#e3e9f0}
 .hc small{display:block;color:var(--mut);font-size:12px}.hc b{display:block;font-size:19px;font-weight:500;margin:4px 0}
 .hc svg{width:34px;height:34px}
 .view{display:flex;flex-direction:column;gap:18px}.view[hidden]{display:none}
@@ -65,22 +65,25 @@ input[type=checkbox]{accent-color:var(--ac);width:16px;height:16px}
 @media(max-width:1020px){.body{grid-template-columns:1fr}}
 @media(max-width:560px){.app{padding:14px 14px 34vh}.hero{padding:20px}.pill{order:3;max-width:none;flex-basis:100%}}
 
-@property --s1{syntax:"<color>";inherits:true;initial-value:#3b8fd9}
-@property --s2{syntax:"<color>";inherits:true;initial-value:#8cc8f0}
-@property --s3{syntax:"<color>";inherits:true;initial-value:#dff0fa}
-@property --h1{syntax:"<color>";inherits:true;initial-value:#4a7d63}
-@property --h2{syntax:"<color>";inherits:true;initial-value:#2b5744}
-@property --cl{syntax:"<color>";inherits:true;initial-value:#fff}
+@property --s1{syntax:"<color>";inherits:true;initial-value:#e8845f}
+@property --s2{syntax:"<color>";inherits:true;initial-value:#f4a982}
+@property --s3{syntax:"<color>";inherits:true;initial-value:#f8c8a0}
+@property --m1{syntax:"<color>";inherits:true;initial-value:#8d7f93}
+@property --m2{syntax:"<color>";inherits:true;initial-value:#6b6379}
+@property --m3{syntax:"<color>";inherits:true;initial-value:#4a4658}
+@property --m4{syntax:"<color>";inherits:true;initial-value:#1f1e29}
+@property --fog{syntax:"<color>";inherits:true;initial-value:#f2b896}
+@property --cl{syntax:"<color>";inherits:true;initial-value:#ffd9c2}
 @property --sun{syntax:"<number>";inherits:true;initial-value:1}
 @property --moon{syntax:"<number>";inherits:true;initial-value:0}
 @property --stars{syntax:"<number>";inherits:true;initial-value:0}
-body{--sp:4s;transition:--s1 1.6s,--s2 1.6s,--s3 1.6s,--h1 1.6s,--h2 1.6s,--cl 1.6s,--sun 1.6s,--moon 1.6s,--stars 1.6s}
-body[data-scene=berawan]{--s1:#6a7f93;--s2:#9aabba;--s3:#c9d3dc;--h1:#4d6a5f;--h2:#2f4a41;--sun:.3;--sp:2.4s}
-body[data-scene=badai]{--s1:#1b232d;--s2:#303c4a;--s3:#4a5866;--h1:#2d4640;--h2:#1b2e2a;--sun:0;--cl:#56626f;--sp:.8s}
-body[data-tod=night]{--s1:#060a1a;--s2:#141f45;--s3:#2b3563;--h1:#12302a;--h2:#0a1b17;--sun:0;--moon:1;--stars:1;--cl:#3a4468}
-body[data-tod=night][data-scene=berawan]{--s1:#10152a;--s2:#222a42;--s3:#39425a;--moon:.35;--stars:.25;--cl:#4a546e}
-body[data-tod=night][data-scene=badai]{--s1:#07090e;--s2:#141a23;--s3:#222b36;--moon:0;--stars:0;--cl:#2c343e}
-body[data-scene=mati]{--s1:#0c0f14;--s2:#151a21;--s3:#1f2630;--h1:#141b1f;--h2:#0c1114;--sun:0;--moon:0;--stars:0;--cl:#222a33}
+body{--sp:4s;transition:--s1 1.6s,--s2 1.6s,--s3 1.6s,--m1 1.6s,--m2 1.6s,--m3 1.6s,--m4 1.6s,--fog 1.6s,--cl 1.6s,--sun 1.6s,--moon 1.6s,--stars 1.6s}
+body[data-scene=berawan]{--s1:#5d6482;--s2:#9d96a3;--s3:#d9b8a3;--fog:#cdb0a6;--m1:#8a8399;--m2:#69657a;--m3:#484658;--m4:#1f1f2a;--cl:#d8c7c4;--sun:.5;--sp:2.4s}
+body[data-scene=badai]{--s1:#1a222c;--s2:#2c3846;--s3:#475563;--fog:#566371;--m1:#3d4955;--m2:#2d3944;--m3:#1f2933;--m4:#11171d;--sun:0;--cl:#56626f;--sp:.8s}
+body[data-tod=night]{--s1:#050917;--s2:#121c40;--s3:#2a3562;--fog:#2c3868;--m1:#2b3562;--m2:#1f2850;--m3:#141b38;--m4:#080c1a;--sun:0;--moon:1;--stars:1;--cl:#3a4468}
+body[data-tod=night][data-scene=berawan]{--s1:#0e1427;--s2:#20283f;--s3:#38425a;--fog:#39435d;--m1:#323c58;--m2:#272f47;--m3:#1a2135;--m4:#0a0e18;--moon:.35;--stars:.25;--cl:#4a546e}
+body[data-tod=night][data-scene=badai]{--s1:#06080d;--s2:#131921;--s3:#202935;--fog:#263040;--m1:#1f2833;--m2:#18202a;--m3:#111820;--m4:#080c10;--moon:0;--stars:0;--cl:#2c343e}
+body[data-scene=mati]{--s1:#0b0e13;--s2:#141920;--s3:#1d242d;--fog:#1d242d;--m1:#1a212a;--m2:#141a22;--m3:#0f141a;--m4:#080b0e;--sun:0;--moon:0;--stars:0;--cl:#222a33}
 #scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(var(--s1),var(--s2) 58%,var(--s3))}
 #scene .sun{position:absolute;top:9%;right:14%;width:130px;height:130px;border-radius:50%;opacity:var(--sun);background:radial-gradient(circle,#fff7d0 0 32%,#ffd86b 50%,rgba(255,216,107,0) 71%)}
 #scene .moon{position:absolute;top:11%;right:16%;width:64px;height:64px;border-radius:50%;opacity:var(--moon);box-shadow:-16px 9px 0 0 #f1f3e6;filter:drop-shadow(0 0 14px rgba(220,230,255,.5))}
@@ -97,9 +100,10 @@ body[data-scene=badai] .rain{opacity:1}body:not([data-scene=badai]) .rain i{anim
 .flash{position:absolute;inset:0;background:#cfe0ff;opacity:0}
 body[data-scene=badai] .flash{animation:flash 9s infinite}
 @keyframes flash{0%,91%,100%{opacity:0}92%{opacity:.3}93%{opacity:0}94.5%{opacity:.5}97%{opacity:0}}
-.land{position:absolute;left:0;right:0;bottom:0;width:100%;height:32vh;min-height:200px}
-.land .h1{fill:var(--h1)}.land .h2{fill:var(--h2)}.land .ms{stroke:var(--h2);stroke-width:3;fill:none}
-.an{transform-origin:1300px 52px;animation:spin var(--sp) linear infinite}.an circle{fill:var(--h2)}
+.land{position:absolute;inset:0;width:100%;height:100%}
+.land .m1{fill:var(--m1)}.land .m2{fill:var(--m2)}.land .m3{fill:var(--m3)}.land .m4{fill:var(--m4)}.land .sunr{opacity:var(--sun)}
+.land .ms{stroke:var(--m4);stroke-width:3;fill:none}
+.an{transform-box:fill-box;transform-origin:center;animation:spin var(--sp) linear infinite}.an circle{fill:var(--m4)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.cl,.rain i,.an,.flash{animation:none!important}}
 
@@ -129,16 +133,8 @@ body[data-scene=badai] .flash{animation:flash 9s infinite}
 @media(max-width:1020px){.rail{flex-direction:row;width:max-content;position:static}.rail .ind{transform:translateX(calc(var(--i,0)*52px))}.rail a::after{display:none}}
 @media(max-width:900px){.view.two:not([hidden]){grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.wx,.view>*,.c.new,.hc.new,#con div{animation:none!important}.rail .ind,.meter i{transition:none}}
-/* ---- Latar foto nyata + tata letak beranda ---- */
-#scene .sun,#scene .moon,#scene .stars,#scene .cl,#scene .land{display:none}
-#scene .ph{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s}
-#scene .p-cerah{background-image:url(https://loremflickr.com/1600/900/blue,sky,landscape?lock=11)}
-#scene .p-berawan{background-image:url(https://loremflickr.com/1600/900/cloudy,sky,mountains?lock=12)}
-#scene .p-badai{background-image:url(https://loremflickr.com/1600/900/storm,clouds?lock=13)}
-#scene .p-malam{background-image:url(https://loremflickr.com/1600/900/night,sky,stars?lock=14)}
-#scene .p-mati{background-image:url(https://loremflickr.com/1600/900/dark,forest,night?lock=15)}
-body[data-photo=cerah] .p-cerah,body[data-photo=berawan] .p-berawan,body[data-photo=badai] .p-badai,body[data-photo=malam] .p-malam,body[data-photo=mati] .p-mati{opacity:1}
-#scene .shade{position:absolute;inset:0;background:linear-gradient(rgba(6,10,18,.32),rgba(6,10,18,.66))}
+/* ---- Tata letak beranda ---- */
+#scene .shade{position:absolute;inset:0;background:linear-gradient(rgba(6,10,18,.1),rgba(6,10,18,.4))}
 .view.hm:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
 .hero{min-height:240px}
 .pls{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
@@ -180,17 +176,27 @@ body[data-photo=cerah] .p-cerah,body[data-photo=berawan] .p-berawan,body[data-ph
  #con{flex:1;height:auto;min-height:0}
 }
 </style></head><body>
-<div id="scene" aria-hidden="true"><div class="ph p-cerah"></div><div class="ph p-berawan"></div><div class="ph p-badai"></div><div class="ph p-malam"></div><div class="ph p-mati"></div><div class="shade"></div><div class="sun"></div><div class="moon"></div><div class="stars" id="stars"></div>
+<div id="scene" aria-hidden="true"><div class="moon"></div><div class="stars" id="stars"></div>
 <i class="cl k" style="--w:280px;top:14%;--d:170s;--dl:-60s"></i><i class="cl k" style="--w:200px;top:30%;--d:210s;--dl:-150s"></i>
 <i class="cl" style="--w:340px;top:8%;--d:150s;--dl:-110s"></i><i class="cl" style="--w:240px;top:24%;--d:190s;--dl:-20s"></i><i class="cl" style="--w:300px;top:38%;--d:230s;--dl:-90s"></i>
 <div class="rain" id="rain"></div><div class="flash"></div>
-<svg class="land" viewBox="0 0 1600 300" preserveAspectRatio="xMidYMax slice">
-<path class="h1" d="M0 190C200 120 380 150 560 170S900 110 1150 150S1450 130 1600 160V300H0Z"/>
-<path class="ms" d="M1300 142V58M1300 72l-14 70M1300 72l14 70"/><rect x="1288" y="126" width="24" height="16" rx="2" fill="var(--h2)"/>
-<g class="an"><path class="ms" d="M1280 52h40M1300 32v40"/><circle cx="1280" cy="52" r="5"/><circle cx="1320" cy="52" r="5"/><circle cx="1300" cy="32" r="5"/><circle cx="1300" cy="72" r="5"/></g><circle cx="1300" cy="52" r="3" fill="#f5c451"/>
-<path class="h2" d="M0 250C250 200 480 235 760 225S1230 190 1600 235V300H0Z"/>
-<path class="h2" d="M110 236l24-76 24 76zM178 232l18-58 18 58zM240 236l22-68 22 68zM1430 226l22-70 22 70zM1490 230l16-52 16 52z"/>
-</svg></div>
+<svg class="land" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+<defs>
+<radialGradient id="sg"><stop offset="0" stop-color="#fff6cf"/><stop offset=".3" stop-color="#ffe29a" stop-opacity=".8"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+<linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--fog);stop-opacity:0"/><stop offset=".6" style="stop-color:var(--fog);stop-opacity:.8"/><stop offset="1" style="stop-color:var(--fog);stop-opacity:0"/></linearGradient>
+</defs>
+<g class="sunr"><circle cx="1010" cy="500" r="320" fill="url(#sg)" opacity=".6"/><circle cx="1010" cy="500" r="84" fill="#ffe9a8"/></g>
+<path class="m1" d="M0 520L90 478L170 505L270 440L370 490L470 462L580 505L690 470L790 510L880 495L960 535L1060 540L1150 500L1250 450L1350 492L1450 465L1540 495L1600 480V900H0Z"/>
+<rect x="0" y="470" width="1600" height="150" fill="url(#fg)"/>
+<path class="m2" d="M0 640V470L80 430L150 470L230 540L330 580L430 560L540 600L650 580L760 620L870 600L980 640L1100 610L1210 580L1320 600L1420 560L1510 520L1600 550V900H0Z"/>
+<rect x="0" y="540" width="1600" height="160" fill="url(#fg)"/>
+<path class="m3" d="M0 690L110 650L210 672L320 630L430 668L560 700L690 676L820 712L950 690L1080 720L1210 690L1330 660L1450 690L1540 668L1600 684V900H0Z"/>
+<rect x="0" y="620" width="1600" height="130" fill="url(#fg)"/>
+<path class="m4" d="M0 790C150 750 300 770 470 765S780 740 960 770S1300 740 1600 772V900H0Z"/>
+<path class="m4" d="M90 790l22-82 22 82zM150 784l16-60 16 60zM205 786l20-72 20 72zM1470 776l22-78 22 78zM1530 778l16-56 16 56z"/>
+<path class="ms" d="M40 792V694M40 708l-12 84M40 708l12 84"/><rect x="29" y="754" width="22" height="14" rx="2" fill="var(--m4)"/>
+<g class="an"><path class="ms" d="M20 678h40M40 658v40"/><circle cx="20" cy="678" r="5"/><circle cx="60" cy="678" r="5"/><circle cx="40" cy="658" r="5"/><circle cx="40" cy="698" r="5"/></g><circle cx="40" cy="678" r="3" fill="#f5c451"/>
+</svg><div class="shade"></div></div>
 <div class="app">
 <header class="top">
  <div class="who"><b>Stasiun Cuaca 01 · Kelompok 11</b><span id="clk">–</span></div>
@@ -240,6 +246,11 @@ body[data-photo=cerah] .p-cerah,body[data-photo=berawan] .p-berawan,body[data-ph
    <div class="lbl">Telemetri</div><div class="row"><button class="b" id="run">Siklus telemetri</button></div>
    <label class="row"><input type="checkbox" id="bad"> Simulasi cuaca buruk</label>
    <label class="row"><input type="checkbox" id="auto"> Otomatis tiap 2 detik</label>
+   <div class="lbl">Waktu &amp; hari</div>
+   <label class="row"><input type="checkbox" id="atm" checked> Ikuti jam perangkat</label>
+   <div class="row"><input type="range" id="tm" min="0" max="1425" step="15" value="720" aria-label="Jam simulasi" disabled style="flex:1;accent-color:var(--ac)"><output id="tmo" style="min-width:48px;text-align:right;font-variant-numeric:tabular-nums">--:--</output></div>
+   <div class="row"><select id="hr" aria-label="Hari simulasi" disabled><option value="1">Senin</option><option value="2">Selasa</option><option value="3">Rabu</option><option value="4">Kamis</option><option value="5">Jumat</option><option value="6">Sabtu</option><option value="0">Minggu</option></select></div>
+   <p class="hint">Siang (06.00–17.59) atau malam (18.00–05.59) mengubah latar dan ikon cuaca.</p>
    <div class="row"><button class="b d" id="kill">Musnahkan stasiun</button><button class="b o" id="mk">Rakit stasiun</button></div>
   </section>
   <section id="log"><h2 class="sec-t">Konsol telemetri</h2><div id="con" role="log" aria-live="polite"></div></section>
@@ -363,9 +374,14 @@ $("#run").onclick=()=>st.siklusTelemetri($("#bad").checked);
 $("#kill").onclick=()=>{st.destroy();st=null;$("#auto").checked=false;render()};
 $("#mk").onclick=rakit;
 setInterval(()=>{if($("#auto").checked&&st)st.siklusTelemetri($("#bad").checked)},2000);
-function scene(){const h=new Date().getHours(),b=document.body,n=h<6||h>=18;b.dataset.tod=n?"night":"day";const sc=!st?"mati":(st.siklus?kondisi()[0]:"cerah");b.dataset.scene=sc;b.dataset.photo=sc==="mati"||sc==="badai"?sc:n?"malam":sc}
-const jam=()=>{scene();const d=new Date();$("#clk").textContent=d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" · "+d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"short"})};
+function now(){const d=new Date();if(!$("#atm").checked){const m=+$("#tm").value;d.setHours(Math.floor(m/60),m%60,0,0);d.setDate(d.getDate()+(+$("#hr").value-d.getDay()))}return d}
+function scene(){const h=now().getHours(),b=document.body,n=h<6||h>=18;b.dataset.tod=n?"night":"day";b.dataset.scene=!st?"mati":(st.siklus?kondisi()[0]:"cerah")}
+const jam=()=>{scene();const d=now();$("#clk").textContent=d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})+" · "+d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"short"})};
 jam();setInterval(jam,30000);
+const hhmm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+function wkt(){const a=$("#atm").checked;$("#tm").disabled=$("#hr").disabled=a;$("#tmo").textContent=a?"auto":hhmm(+$("#tm").value);jam();if(st)render()}
+$("#atm").onchange=()=>{if(!$("#atm").checked){const d=new Date();$("#tm").value=Math.floor((d.getHours()*60+d.getMinutes())/15)*15;$("#hr").value=d.getDay()}wkt()};
+$("#tm").oninput=$("#hr").onchange=wkt;wkt();
 const ORD=["home","sim"];
 function tab(v){document.querySelectorAll(".view").forEach(x=>x.hidden=x.id!=="v-"+v);
  document.querySelectorAll(".rail a").forEach(a=>{const o=a.dataset.v===v;a.classList.toggle("on",o);o?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
